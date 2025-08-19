@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Shack Restaurant & Bar - Gili Trawangan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .neumorphic {
+            background: #1a1a2e;
+            box-shadow: 8px 8px 16px #0f0f1a, -8px -8px 16px #252542;
+        }
+        
+        .neumorphic-inset {
+            background: #1a1a2e;
+            box-shadow: inset 8px 8px 16px #0f0f1a, inset -8px -8px 16px #252542;
+        }
+        
+        .neumorphic-hover:hover {
+            box-shadow: 12px 12px 24px #0f0f1a, -12px -12px 24px #252542;
+            transform: translateY(-3px) scale(1.02);
+        }
+        
+        .btn-glow {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-glow::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.6s;
+        }
+        
+        .btn-glow:hover::before {
+            left: 100%;
+        }
+        
+        .glow {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.4) 0%, transparent 60%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.4) 0%, transparent 60%),
+                radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.3) 0%, transparent 60%),
+                radial-gradient(circle at 60% 80%, rgba(168, 85, 247, 0.2) 0%, transparent 50%),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="%23ffffff" opacity="0.03"/><circle cx="75" cy="75" r="1" fill="%23ffffff" opacity="0.03"/><circle cx="50" cy="10" r="0.5" fill="%23ffffff" opacity="0.04"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            animation: heroShift 25s ease-in-out infinite;
+        }
+        
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60"><defs><pattern id="restaurant" width="60" height="60" patternUnits="userSpaceOnUse"><circle cx="15" cy="15" r="2" fill="%23ffffff" opacity="0.05"/><circle cx="45" cy="45" r="1.5" fill="%23ffffff" opacity="0.03"/><rect x="25" y="25" width="10" height="10" fill="%23ffffff" opacity="0.02" rx="2"/></pattern></defs><rect width="60" height="60" fill="url(%23restaurant)"/></svg>');
+            animation: float 30s linear infinite;
+            opacity: 0.4;
+        }
+        
+        @keyframes heroShift {
+            0%, 100% { transform: translateX(0) translateY(0); }
+            25% { transform: translateX(-10px) translateY(-5px); }
+            50% { transform: translateX(10px) translateY(5px); }
+            75% { transform: translateX(-5px) translateY(10px); }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 10;
+        }
+        
+        .hero-title {
+            background: linear-gradient(135deg, #60a5fa, #a78bfa, #f472b6, #fbbf24);
+            background-size: 300% 300%;
+            animation: gradientShift 8s ease infinite;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-15px) rotate(1deg); }
+            66% { transform: translateY(-25px) rotate(-1deg); }
+        }
+        
+        .floating-element {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0.1;
+        }
+        
+        .floating-1 {
+            top: 20%;
+            left: 10%;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .floating-2 {
+            top: 60%;
+            right: 15%;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+        
+        .floating-3 {
+            bottom: 30%;
+            left: 20%;
+            animation: float 12s ease-in-out infinite;
+            animation-delay: -2s;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .menu-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .menu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s;
+        }
+        
+        .menu-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .menu-card:hover::before {
+            left: 100%;
+        }
+        
+        .testimonial-card {
+            background: linear-gradient(145deg, #1e1e3f, #16213e);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #3b82f6, #8b5cf6, #ec4899, #f59e0b);
+            border-radius: inherit;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .testimonial-card:hover::before {
+            opacity: 0.7;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-3px);
+        }
+        
+        .social-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .pulse-bg {
+            background: radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.1); }
+        }
+        
+        .nav-blur {
+            backdrop-filter: blur(10px);
+            background: rgba(15, 15, 35, 0.9);
+        }
+        
+        /* Theme Toggle Styles */
+        .theme-toggle {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: inset 4px 4px 8px #0f0f1a, inset -4px -4px 8px #252542;
+        }
+        
+        .theme-toggle::before {
+            content: '🌙';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 26px;
+            height: 26px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            box-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+        }
+        
+        /* Light Mode Styles */
+        .light-mode {
+            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            color: #1e293b;
+        }
+        
+        .light-mode .neumorphic {
+            background: #e2e8f0;
+            box-shadow: 8px 8px 16px #cbd5e1, -8px -8px 16px #f1f5f9;
+        }
+        
+        .light-mode .neumorphic-inset {
+            background: #e2e8f0;
+            box-shadow: inset 8px 8px 16px #cbd5e1, inset -8px -8px 16px #f1f5f9;
+        }
+        
+        .light-mode .hero-bg {
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 50%, #cbd5e1 100%);
+        }
+        
+        .light-mode .hero-bg::before {
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(59, 130, 246, 0.15) 0%, transparent 60%),
+                radial-gradient(circle at 80% 20%, rgba(168, 85, 247, 0.15) 0%, transparent 60%),
+                radial-gradient(circle at 40% 40%, rgba(34, 197, 94, 0.1) 0%, transparent 60%),
+                radial-gradient(circle at 60% 80%, rgba(249, 115, 22, 0.1) 0%, transparent 50%),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain-light" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="%23000000" opacity="0.02"/><circle cx="75" cy="75" r="1" fill="%23000000" opacity="0.02"/><circle cx="50" cy="10" r="0.5" fill="%23000000" opacity="0.03"/></pattern></defs><rect width="100" height="100" fill="url(%23grain-light)"/></svg>');
+        }
+        
+        .light-mode .nav-blur {
+            background: rgba(248, 250, 252, 0.95);
+            color: #1e293b;
+        }
+        
+        .light-mode .theme-toggle {
+            background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+            box-shadow: inset 4px 4px 8px #cbd5e1, inset -4px -4px 8px #f1f5f9;
+        }
+        
+        .light-mode .theme-toggle::before {
+            content: '☀️';
+            left: 32px;
+            background: linear-gradient(135deg, #f59e0b, #f97316);
+        }
+        
+        .light-mode .testimonial-card {
+            background: linear-gradient(145deg, #f1f5f9, #e2e8f0);
+        }
+        
+        .light-mode .testimonial-card::before {
+            background: linear-gradient(45deg, #3b82f6, #8b5cf6, #ec4899, #f59e0b);
+            opacity: 0;
+        }
+        
+        .light-mode .testimonial-card:hover::before {
+            opacity: 0.3;
+        }
+        
+        /* Light mode section backgrounds */
+        .light-mode .bg-gradient-to-b {
+            background: linear-gradient(to bottom, #f1f5f9, #e2e8f0) !important;
+        }
+        
+        .light-mode #about {
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9) !important;
+        }
+        
+        .light-mode #menu {
+            background: linear-gradient(to bottom, #e2e8f0, #cbd5e1) !important;
+        }
+        
+        .light-mode #testimonials {
+            background: linear-gradient(135deg, #f1f5f9, #e2e8f0) !important;
+        }
+        
+        .light-mode #visit {
+            background: linear-gradient(to bottom, #cbd5e1, #e2e8f0) !important;
+        }
+        
+        .light-mode .newsletter-section {
+            background: linear-gradient(135deg, #e2e8f0, #f1f5f9) !important;
+        }
+        
+        .light-mode footer {
+            background: linear-gradient(135deg, #cbd5e1, #e2e8f0) !important;
+        }
+        
+        /* Light mode navigation */
+        .light-mode nav {
+            color: #1e293b;
+        }
+        
+        .light-mode nav a {
+            color: #475569 !important;
+        }
+        
+        .light-mode nav a:hover {
+            color: #2563eb !important;
+        }
+        
+        .light-mode #mobile-menu {
+            background: rgba(248, 250, 252, 0.95) !important;
+            color: #1e293b;
+        }
+        
+        .light-mode #mobile-menu a {
+            color: #475569 !important;
+        }
+        
+        .light-mode .text-gray-100 { color: #1e293b !important; }
+        .light-mode .text-gray-200 { color: #334155 !important; }
+        .light-mode .text-gray-300 { color: #475569 !important; }
+        .light-mode .text-gray-400 { color: #64748b !important; }
+        .light-mode .text-gray-500 { color: #64748b !important; }
+        .light-mode .border-gray-800 { border-color: #cbd5e1 !important; }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 overflow-x-hidden">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 nav-blur border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0">
+                    <h1 class="text-2xl font-bold text-blue-400">The Shack</h1>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="hover:text-blue-400 transition-colors duration-300">Home</a>
+                        <a href="#about" class="hover:text-blue-400 transition-colors duration-300">About</a>
+                        <a href="#menu" class="hover:text-blue-400 transition-colors duration-300">Menu</a>
+                        <a href="#testimonials" class="hover:text-blue-400 transition-colors duration-300">Reviews</a>
+                        <a href="#visit" class="hover:text-blue-400 transition-colors duration-300">Visit Us</a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div id="theme-toggle" class="theme-toggle"></div>
+                    <div class="md:hidden">
+                        <button id="mobile-menu-btn" class="text-gray-300 hover:text-blue-400">
+                            <i class="fas fa-bars text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-gray-900 border-t border-gray-800">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#home" class="block px-3 py-2 hover:text-blue-400 transition-colors duration-300">Home</a>
+                <a href="#about" class="block px-3 py-2 hover:text-blue-400 transition-colors duration-300">About</a>
+                <a href="#menu" class="block px-3 py-2 hover:text-blue-400 transition-colors duration-300">Menu</a>
+                <a href="#testimonials" class="block px-3 py-2 hover:text-blue-400 transition-colors duration-300">Reviews</a>
+                <a href="#visit" class="block px-3 py-2 hover:text-blue-400 transition-colors duration-300">Visit Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center justify-center relative pt-16">
+        <div class="pulse-bg absolute top-20 left-20 w-96 h-96 rounded-full"></div>
+        <div class="pulse-bg absolute bottom-20 right-20 w-64 h-64 rounded-full" style="animation-delay: 2s;"></div>
+        
+        <div class="hero-content text-center px-4 max-w-5xl mx-auto">
+            <div class="floating">
+                <!-- Decorative elements -->
+                <div class="absolute -top-20 -left-20 w-40 h-40 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-full blur-3xl"></div>
+                <div class="absolute -bottom-20 -right-20 w-32 h-32 bg-gradient-to-r from-pink-500/20 to-yellow-500/20 rounded-full blur-3xl"></div>
+                
+                <div class="relative">
+                    <div class="text-6xl mb-8">🏝️🍽️</div>
+                    <h1 class="hero-title text-6xl md:text-8xl font-bold mb-8 leading-tight">
+                        The Shack
+                    </h1>
+                    <div class="neumorphic-inset px-8 py-4 rounded-2xl mb-8 inline-block">
+                        <p class="text-xl md:text-2xl text-blue-400 font-semibold">
+                            Restaurant & Bar • Gili Trawangan
+                        </p>
+                    </div>
+                    <p class="text-lg md:text-xl text-gray-300 mb-12 max-w-3xl mx-auto leading-relaxed">
+                        Where island vibes meet culinary excellence. Experience fresh, healthy fusion cuisine 
+                        in the heart of paradise with breathtaking views and unforgettable flavors.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row gap-6 justify-center items-center mb-12">
+                <button id="explore-menu-btn" class="neumorphic neumorphic-hover btn-glow px-10 py-5 rounded-2xl text-blue-400 font-semibold transition-all duration-300 glow group">
+                    <i class="fas fa-utensils mr-3 group-hover:rotate-12 transition-transform duration-300"></i>
+                    Explore Our Menu
+                </button>
+                <button id="find-us-btn" class="neumorphic neumorphic-hover btn-glow px-10 py-5 rounded-2xl text-purple-400 font-semibold transition-all duration-300 group">
+                    <i class="fas fa-map-marker-alt mr-3 group-hover:bounce transition-transform duration-300"></i>
+                    Find Us
+                </button>
+            </div>
+            
+            <!-- Hero Stats -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-2xl mx-auto">
+                <div class="neumorphic p-4 rounded-xl text-center">
+                    <div class="text-2xl font-bold text-green-400">5★</div>
+                    <div class="text-sm text-gray-400">Rating</div>
+                </div>
+                <div class="neumorphic p-4 rounded-xl text-center">
+                    <div class="text-2xl font-bold text-blue-400">Fresh</div>
+                    <div class="text-sm text-gray-400">Daily</div>
+                </div>
+                <div class="neumorphic p-4 rounded-xl text-center">
+                    <div class="text-2xl font-bold text-purple-400">Local</div>
+                    <div class="text-sm text-gray-400">Ingredients</div>
+                </div>
+                <div class="neumorphic p-4 rounded-xl text-center">
+                    <div class="text-2xl font-bold text-orange-400">Island</div>
+                    <div class="text-sm text-gray-400">Vibes</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-4 relative z-10 bg-gray-900">
+        <!-- Floating Elements -->
+        <div class="floating-element floating-1 text-6xl">🌺</div>
+        <div class="floating-element floating-2 text-4xl">🥥</div>
+        <div class="floating-element floating-3 text-5xl">🏖️</div>
+        
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 text-blue-400">Our Vibe</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+                    Nestled in the heart of Gili Trawangan, The Shack offers a perfect blend of healthy cuisine, 
+                    quality ingredients, and that laid-back island atmosphere you've been craving.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <div class="neumorphic p-8 rounded-3xl">
+                        <div class="text-6xl mb-6 text-center">🏝️</div>
+                        <h3 class="text-2xl font-semibold mb-4 text-center text-blue-400">Island Fresh</h3>
+                        <p class="text-gray-300 text-center leading-relaxed">
+                            We source the freshest local ingredients to create dishes that capture the essence of tropical living.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="fade-in" style="animation-delay: 0.2s;">
+                    <div class="neumorphic p-8 rounded-3xl">
+                        <div class="text-6xl mb-6 text-center">🍃</div>
+                        <h3 class="text-2xl font-semibold mb-4 text-center text-green-400">Healthy Fusion</h3>
+                        <p class="text-gray-300 text-center leading-relaxed">
+                            Our menu celebrates healthy eating without compromising on flavor, offering generous portions at fair prices.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Featured Quote -->
+            <div class="mt-16 fade-in">
+                <div class="neumorphic-inset p-8 rounded-3xl max-w-4xl mx-auto text-center">
+                    <i class="fas fa-quote-left text-3xl text-blue-400 mb-4"></i>
+                    <blockquote class="text-xl md:text-2xl text-gray-200 font-light italic mb-6">
+                        "A refreshing new place, with healthy & high-quality options… good portions and fair prices."
+                    </blockquote>
+                    <cite class="text-blue-400 font-semibold">— Wanderlog Review</cite>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Highlights -->
+    <section id="menu" class="py-20 px-4 bg-gradient-to-b from-gray-900 to-gray-800 relative z-10">
+        <!-- Floating Elements -->
+        <div class="floating-element floating-1 text-5xl">🍴</div>
+        <div class="floating-element floating-2 text-4xl">🌿</div>
+        <div class="floating-element floating-3 text-6xl">🍹</div>
+        
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 text-purple-400">Menu Highlights</h2>
+                <p class="text-xl text-gray-300">Signature dishes that keep our guests coming back</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="menu-card neumorphic p-6 rounded-3xl fade-in">
+                    <div class="text-4xl mb-4 text-center">🥗</div>
+                    <h3 class="text-xl font-semibold mb-3 text-green-400 text-center">Fresh Salads</h3>
+                    <p class="text-gray-300 text-center text-sm leading-relaxed">
+                        Crisp, colorful salads packed with local vegetables and house-made dressings
+                    </p>
+                </div>
+                
+                <div class="menu-card neumorphic p-6 rounded-3xl fade-in" style="animation-delay: 0.1s;">
+                    <div class="text-4xl mb-4 text-center">🥪</div>
+                    <h3 class="text-xl font-semibold mb-3 text-yellow-400 text-center">Gourmet Toasties</h3>
+                    <p class="text-gray-300 text-center text-sm leading-relaxed">
+                        Perfectly grilled sandwiches with premium fillings and artisanal bread
+                    </p>
+                </div>
+                
+                <div class="menu-card neumorphic p-6 rounded-3xl fade-in" style="animation-delay: 0.2s;">
+                    <div class="text-4xl mb-4 text-center">🍝</div>
+                    <h3 class="text-xl font-semibold mb-3 text-blue-400 text-center">Zucchini Gorgonzola Gnocchi</h3>
+                    <p class="text-gray-300 text-center text-sm leading-relaxed">
+                        House-made gnocchi with creamy gorgonzola and fresh zucchini
+                    </p>
+                </div>
+                
+                <div class="menu-card neumorphic p-6 rounded-3xl fade-in" style="animation-delay: 0.3s;">
+                    <div class="text-4xl mb-4 text-center">🍔</div>
+                    <h3 class="text-xl font-semibold mb-3 text-red-400 text-center">Signature Chicken Burger</h3>
+                    <p class="text-gray-300 text-center text-sm leading-relaxed">
+                        Our beloved chicken burger with special sauce and fresh toppings
+                    </p>
+                </div>
+                
+                <div class="menu-card neumorphic p-6 rounded-3xl fade-in" style="animation-delay: 0.4s;">
+                    <div class="text-4xl mb-4 text-center">🍹</div>
+                    <h3 class="text-xl font-semibold mb-3 text-pink-400 text-center">Tropical Cocktails</h3>
+                    <p class="text-gray-300 text-center text-sm leading-relaxed">
+                        Refreshing cocktails made with local fruits and premium spirits
+                    </p>
+                </div>
+                
+                <div class="menu-card neumorphic p-6 rounded-3xl fade-in" style="animation-delay: 0.5s;">
+                    <div class="text-4xl mb-4 text-center">🥥</div>
+                    <h3 class="text-xl font-semibold mb-3 text-orange-400 text-center">Fresh Smoothies</h3>
+                    <p class="text-gray-300 text-center text-sm leading-relaxed">
+                        Nutrient-packed smoothies with tropical fruits and superfoods
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-20 px-4 relative z-10 bg-gray-900">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 text-green-400">What Our Guests Say</h2>
+                <p class="text-xl text-gray-300">Real reviews from happy customers</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="testimonial-card neumorphic p-6 rounded-3xl fade-in">
+                    <div class="flex mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-300 mb-4 italic">
+                        "Super kind staff, nice vibes… absolutely delicious food. The portions are generous and the quality is outstanding."
+                    </p>
+                    <cite class="text-blue-400 font-semibold">— Wanderlog Review</cite>
+                </div>
+                
+                <div class="testimonial-card neumorphic p-6 rounded-3xl fade-in" style="animation-delay: 0.1s;">
+                    <div class="flex mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-300 mb-4 italic">
+                        "Perfect spot for healthy eating on the island. The atmosphere is relaxed and the food is fresh and flavorful."
+                    </p>
+                    <cite class="text-green-400 font-semibold">— Happy Customer</cite>
+                </div>
+                
+                <div class="testimonial-card neumorphic p-6 rounded-3xl fade-in" style="animation-delay: 0.2s;">
+                    <div class="flex mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-300 mb-4 italic">
+                        "Great value for money! The chicken burger is incredible and the smoothies are the perfect tropical treat."
+                    </p>
+                    <cite class="text-purple-400 font-semibold">— Island Visitor</cite>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visit Us Section -->
+    <section id="visit" class="py-20 px-4 bg-gradient-to-b from-gray-800 to-gray-900 relative z-10">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 text-orange-400">Visit Us</h2>
+                <p class="text-xl text-gray-300">Find us in the heart of Gili Trawangan</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12 items-start">
+                <div class="fade-in">
+                    <div class="neumorphic p-8 rounded-3xl mb-8">
+                        <h3 class="text-2xl font-semibold mb-6 text-blue-400 flex items-center">
+                            <i class="fas fa-map-marker-alt mr-3"></i>
+                            Location & Hours
+                        </h3>
+                        <div class="space-y-4 text-gray-300">
+                            <p class="flex items-center">
+                                <i class="fas fa-island-tropical mr-3 text-green-400"></i>
+                                Gili Trawangan, Indonesia
+                            </p>
+                            <p class="flex items-center">
+                                <i class="fas fa-clock mr-3 text-yellow-400"></i>
+                                Open Daily • Island Hours
+                            </p>
+                            <p class="flex items-center">
+                                <i class="fas fa-walking mr-3 text-purple-400"></i>
+                                Easy walk from main strip
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="neumorphic p-8 rounded-3xl">
+                        <h3 class="text-2xl font-semibold mb-6 text-pink-400 flex items-center">
+                            <i class="fas fa-share-alt mr-3"></i>
+                            Connect With Us
+                        </h3>
+                        <div class="flex space-x-4">
+                            <a href="#" class="social-icon neumorphic w-12 h-12 rounded-xl flex items-center justify-center text-pink-400 hover:text-white">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="social-icon neumorphic w-12 h-12 rounded-xl flex items-center justify-center text-blue-400 hover:text-white">
+                                <i class="fab fa-facebook"></i>
+                            </a>
+                            <a href="#" class="social-icon neumorphic w-12 h-12 rounded-xl flex items-center justify-center text-green-400 hover:text-white">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                        </div>
+                        <p class="text-gray-400 mt-4 text-sm">Follow @the.shack.gili for daily specials</p>
+                    </div>
+                </div>
+                
+                <div class="fade-in" style="animation-delay: 0.2s;">
+                    <div class="neumorphic-inset p-4 rounded-3xl">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3948.8267!2d116.0428!3d-8.3492!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zOMKwMjAnNTcuMSJTIDExNsKwMDInMzQuMSJF!5e0!3m2!1sen!2sid!4v1234567890"
+                            width="100%" 
+                            height="400" 
+                            style="border:0; border-radius: 20px;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                    <p class="text-center text-gray-400 mt-4 text-sm">
+                        <i class="fas fa-info-circle mr-2"></i>
+                        Look for our distinctive signage along the main path
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section py-16 px-4 relative z-10 bg-gray-900">
+        <div class="max-w-4xl mx-auto text-center fade-in">
+            <div class="neumorphic p-8 rounded-3xl">
+                <h3 class="text-3xl font-bold mb-4 text-blue-400">Stay Updated</h3>
+                <p class="text-gray-300 mb-6">Get notified about special events and seasonal menu updates</p>
+                <div class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                    <input 
+                        type="email" 
+                        placeholder="Your email address" 
+                        class="neumorphic-inset px-4 py-3 rounded-xl bg-transparent text-gray-200 placeholder-gray-500 flex-1 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                    >
+                    <button class="neumorphic neumorphic-hover btn-glow px-6 py-3 rounded-xl text-blue-400 font-semibold transition-all duration-300">
+                        Subscribe
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-4 border-t border-gray-800 relative z-10 bg-gray-900">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-3 gap-8 text-center md:text-left">
+                <div>
+                    <h3 class="text-2xl font-bold text-blue-400 mb-4">The Shack</h3>
+                    <p class="text-gray-400">
+                        Restaurant & Bar<br>
+                        Gili Trawangan, Indonesia
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold text-gray-300 mb-4">Quick Links</h4>
+                    <div class="space-y-2">
+                        <a href="#menu" class="block text-gray-400 hover:text-blue-400 transition-colors duration-300">Menu</a>
+                        <a href="#about" class="block text-gray-400 hover:text-blue-400 transition-colors duration-300">About</a>
+                        <a href="#visit" class="block text-gray-400 hover:text-blue-400 transition-colors duration-300">Visit Us</a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold text-gray-300 mb-4">Follow Us</h4>
+                    <div class="flex justify-center md:justify-start space-x-4">
+                        <a href="#" class="social-icon text-pink-400 hover:text-white text-xl">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon text-blue-400 hover:text-white text-xl">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="#" class="social-icon text-green-400 hover:text-white text-xl">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p class="text-gray-500">
+                    © 2024 The Shack Restaurant & Bar. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+        
+        // Check for saved theme preference or default to dark mode
+        const currentTheme = localStorage.getItem('theme') || 'dark';
+        if (currentTheme === 'light') {
+            body.classList.add('light-mode');
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+            const theme = body.classList.contains('light-mode') ? 'light' : 'dark';
+            localStorage.setItem('theme', theme);
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Hero CTA button functionality
+        const exploreMenuBtn = document.getElementById('explore-menu-btn');
+        const findUsBtn = document.getElementById('find-us-btn');
+        
+        if (exploreMenuBtn) {
+            exploreMenuBtn.addEventListener('click', function() {
+                document.querySelector('#menu').scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            });
+        }
+        
+        if (findUsBtn) {
+            findUsBtn.addEventListener('click', function() {
+                document.querySelector('#visit').scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            });
+        }
+
+        // Other button functionality
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', function() {
+                const text = this.textContent.trim();
+                if (text.includes('Subscribe')) {
+                    const email = this.previousElementSibling.value;
+                    if (email) {
+                        alert('Thank you for subscribing! We\'ll keep you updated on our latest offerings.');
+                        this.previousElementSibling.value = '';
+                    } else {
+                        alert('Please enter your email address.');
+                    }
+                }
+            });
+        });
+
+        // Menu card click functionality
+        document.querySelectorAll('.menu-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const title = this.querySelector('h3').textContent;
+                alert(`${title} - Coming to our full menu soon! Visit us to try this delicious dish.`);
+            });
+        });
+
+        // Social media links
+        document.querySelectorAll('.social-icon').forEach(icon => {
+            icon.addEventListener('click', function(e) {
+                e.preventDefault();
+                const platform = this.querySelector('i').classList.contains('fa-instagram') ? 'Instagram' : 
+                               this.querySelector('i').classList.contains('fa-facebook') ? 'Facebook' : 'WhatsApp';
+                alert(`Follow us on ${platform} @the.shack.gili for daily updates and specials!`);
+            });
+        });
+
+        // Add parallax effect to hero background
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.hero-bg');
+            const speed = scrolled * 0.5;
+            parallax.style.transform = `translateY(${speed}px)`;
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9719733a90e1d4bc',t:'MTc1NTYwNDQwMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
